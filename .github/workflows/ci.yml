@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: shellcheck
+        run: shellcheck entrypoint.sh tests/run.sh tests/bin/gh
+      - name: actionlint
+        uses: raven-actions/actionlint@v2.3.0
+      - name: tests
+        run: bash tests/run.sh
