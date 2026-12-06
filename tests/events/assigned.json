@@ -1,0 +1,4 @@
+{
+  "action": "assigned",
+  "issue": { "number": 7, "assignees": [{ "login": "octocat" }] }
+}

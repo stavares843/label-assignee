@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fake gh: records each call, one argument per line, then a separator.
+# GH_FAIL lines look like "<path> <status>"; a call to that path fails like gh does.
+printf '%s\n' "$@" >>"$GH_LOG"
+echo "--" >>"$GH_LOG"
+for arg in "$@"; do
+  [[ "$arg" == repos/* ]] || continue
+  while read -r path status; do
+    if [[ -n "$path" && "$arg" == "$path" ]]; then
+      echo "gh: Fake error (HTTP $status)" >&2
+      exit 1
+    fi
+  done <<<"${GH_FAIL:-}"
+done

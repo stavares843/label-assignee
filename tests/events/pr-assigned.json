@@ -1,0 +1,4 @@
+{
+  "action": "assigned",
+  "pull_request": { "number": 9, "assignees": [{ "login": "octocat" }] }
+}
