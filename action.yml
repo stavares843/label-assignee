@@ -1,0 +1,40 @@
+name: Label Assignee
+description: Add a label to issues and pull requests that have an assignee, remove it when they have none
+author: stavares843
+branding:
+  icon: tag
+  color: blue
+
+inputs:
+  label:
+    description: Name of the label to add and remove. Spaces and emoji are fine.
+    required: false
+    default: assigned
+  color:
+    description: Hex color (no #) used when the label has to be created
+    required: false
+    default: 1d76db
+  description:
+    description: Description used when the label has to be created
+    required: false
+    default: ""
+  remove-when-unassigned:
+    description: Remove the label when the last assignee is removed (true or false)
+    required: false
+    default: "true"
+  github-token:
+    description: Token used to create, add and remove the label
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        INPUT_LABEL: ${{ inputs.label }}
+        INPUT_COLOR: ${{ inputs.color }}
+        INPUT_DESCRIPTION: ${{ inputs.description }}
+        INPUT_REMOVE_WHEN_UNASSIGNED: ${{ inputs.remove-when-unassigned }}
+      run: bash "$GITHUB_ACTION_PATH/entrypoint.sh"
